@@ -9,7 +9,7 @@ OpenAI 兼容提供商**（DeepSeek / OpenAI / Kimi / 通义 / 智谱 预置一�
 ```bash
 npm install
 npm run tauri dev      # 开发模式（窗口 + 热更新）
-npm test               # 排盘引擎回归（10 套与上游 CI 完全一致 + 1 套奇门引擎）
+npm test               # 排盘引擎回归（19 套，与上游 CI 同款 + 1 套奇门引擎）
 cargo test --manifest-path src-tauri/Cargo.toml   # Rust 核心单测（36 条）
 npm run tauri build    # 出包
 ```

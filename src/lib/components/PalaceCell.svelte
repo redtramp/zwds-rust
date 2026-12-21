@@ -4,8 +4,15 @@
   import { BRANCHES, STEMS } from "@/lib/engine/constants";
   import type { Palace, Star } from "@/lib/engine/types";
 
+  interface ShierShenDisplay {
+    boshi: string;
+    jiangQian: string;
+    suiQian: string;
+  }
+
   interface Props {
     palace: Palace;
+    shierShen?: ShierShenDisplay;
     onclick?: () => void;
     onStarClick?: (star: Star) => void;
     isSelected?: boolean;
@@ -20,6 +27,7 @@
 
   let {
     palace,
+    shierShen,
     onclick,
     onStarClick,
     isSelected = false,
@@ -39,6 +47,7 @@
   const majorStars = stars.filter((s) => s.type === "major");
   const luckyStars = stars.filter((s) => s.type === "lucky");
   const shaStars = stars.filter((s) => s.type === "sha");
+  const minorStars = stars.filter((s) => s.type === "minor");
 
   function starClick(e: MouseEvent, star: Star) {
     e.stopPropagation();
@@ -121,6 +130,24 @@
       {#each shaStars as s}
         <span class="sha">{s.name}{#if s.siHua}<span class="badge {s.siHua}">{s.siHua}</span>{/if}</span>
       {/each}
+    </div>
+  {/if}
+
+  <!-- 杂曜 -->
+  {#if minorStars.length > 0}
+    <div class="aux-row minor-row">
+      {#each minorStars as s}
+        <span class="minor">{s.name}{s.brightnessRaw ? `[${s.brightnessRaw}]` : ""}{#if s.siHua}<span class="badge {s.siHua}">{s.siHua}</span>{/if}</span>
+      {/each}
+    </div>
+  {/if}
+
+  <!-- 宫底左下角竖排：博士、将前、岁前；三组数据均由 ChartBoard 按当前视图计算。 -->
+  {#if shierShen}
+    <div class="shier-shen">
+      <span data-shier-shen="boshi" class="boshi">{shierShen.boshi}</span>
+      <span data-shier-shen="jiangQian">{shierShen.jiangQian}</span>
+      <span data-shier-shen="suiQian">{shierShen.suiQian}</span>
     </div>
   {/if}
 </div>
@@ -303,5 +330,32 @@
   .sha :global(.badge) {
     font-size: 7px;
     padding: 0 2px;
+  }
+  .minor-row {
+    column-gap: 2px;
+  }
+  .minor {
+    font-size: 9px;
+    line-height: 1.15;
+    color: var(--t-faint);
+    opacity: 0.75;
+  }
+  .minor :global(.badge) {
+    font-size: 7px;
+    padding: 0 2px;
+  }
+  .shier-shen {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: auto;
+    padding-top: 2px;
+    border-top: 1px dashed var(--t-border);
+    font-size: 8px;
+    line-height: 1.15;
+    color: var(--t-faint);
+  }
+  .shier-shen .boshi {
+    color: rgba(139, 92, 246, 0.7);
   }
 </style>

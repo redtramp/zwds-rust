@@ -4,6 +4,7 @@
   import { SHICHEN } from "@/lib/engine/constants";
   import type { BirthInfo } from "@/lib/engine/types";
   import type { BirthFormState } from "@/lib/engine/form-state";
+  import { formToBirthInfo, formToTrueSolarTime } from "@/lib/engine/share";
   import { theme } from "@/lib/stores/theme.svelte";
 
   interface Props {
@@ -18,15 +19,6 @@
   let { onSubmit, loading = false, initialData, onFormSave, hideSubmit = false }: Props = $props();
 
   const SHICHEN_NAMES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
-
-  /** 根据北京时间 + 经度计算真太阳时时辰支 (0-11) */
-  function calcTrueSolarBranch(clockHour: number, clockMinute: number, longitude: number): number {
-    const clockMins = clockHour * 60 + clockMinute;
-    const offset = (longitude - 120) * 4;
-    const solar = (((clockMins + offset) % 1440) + 1440) % 1440;
-    if (solar >= 1380 || solar < 60) return 0;
-    return Math.floor((solar - 60) / 120) + 1;
-  }
 
   /** 检查日期是否合法 */
   function isValidDate(y: number, m: number, d: number): boolean {
@@ -66,13 +58,11 @@
     return prov ? prov.cities : [];
   });
 
-  const branch = $derived(
-    form.unknownTime
-      ? 0
-      : calcTrueSolarBranch(parseInt(form.clockHour) || 0, parseInt(form.clockMinute) || 0, form.longitude),
-  );
+  // 预览与提交共用 lib/engine/share.ts 的换算：真太阳时含均时差，晚子时换日同一口径。
+  const solarTime = $derived(formToTrueSolarTime(form));
+  const branch = $derived(form.unknownTime ? 0 : solarTime.branch);
 
-  const offsetMin = $derived(Math.round((form.longitude - 120) * 4));
+  const offsetMin = $derived(Math.round(solarTime.totalCorrectionMinutes));
   const shichenInfo = $derived(SHICHEN[branch]);
 
   const y = $derived(parseInt(form.year) || 0);
@@ -138,17 +128,9 @@
     touched = { year: true, month: true, day: true };
     if (hasError) return;
     onFormSave?.($state.snapshot(form));
-    onSubmit({
-      year: y,
-      month: m,
-      day: d,
-      hour: branch,
-      gender: form.gender,
-      name: form.name || undefined,
-      province: form.province || undefined,
-      city: form.city || undefined,
-      longitude: form.province ? form.longitude : undefined,
-    });
+    // 统一走 share.ts 的转换：它负责晚子时换日（23:00–23:59 按次日排盘）。
+    // 手拼 BirthInfo 会绕过这条规则，使排盘页与合盘页对同一输入排出相差一天的盘。
+    onSubmit(formToBirthInfo($state.snapshot(form)));
   }
 
   const showErr = (field: string) => touched[field] || submitAttempted;
@@ -238,7 +220,7 @@
     </div>
     {#if form.province}
       <p class="hint strong">
-        {form.city || "（请选择城市）"} · 经度 {form.longitude.toFixed(1)}°E · 时差 {offsetMin > 0 ? "+" : ""}{offsetMin} 分钟
+        {form.city || "（请选择城市）"} · 经度 {form.longitude.toFixed(1)}°E · 总时差 {offsetMin > 0 ? "+" : ""}{offsetMin} 分钟{solarTime.dateValid ? "（含均时差）" : ""}
       </p>
     {:else}
       <p class="hint">* 倪海厦批命用真太阳时，建议填写出生地以自动校正时辰</p>

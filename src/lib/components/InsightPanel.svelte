@@ -334,6 +334,7 @@
   .msgs {
     flex: 1;
     overflow-y: auto;
+    overscroll-behavior: contain; /* 上游 #91：阻止滚动链穿透到外层容器 */
     padding: 16px;
     min-height: 0;
   }

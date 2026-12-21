@@ -2,6 +2,7 @@
   // ChartBoard —— 移植自 Sample/components/ChartBoard.tsx（网格布局/SVG 连线/叠加四化全保留）
   import { BRANCHES } from "@/lib/engine/constants";
   import type { Palace, Star, ZiweiChart } from "@/lib/engine/types";
+  import { boshiShenName, jiangQianShenName, suiQianShenName } from "@/lib/engine/shier-shen";
   import PalaceCell from "./PalaceCell.svelte";
   import TimeNav, { type TimeView } from "./TimeNav.svelte";
   import { buildSiHuaOverlay, getYearStemIndex } from "./time-utils";
@@ -69,6 +70,15 @@
     timeView === "daxian" ? "限" : timeView === "liunian" ? "年" : undefined,
   );
 
+  // 十二神煞只在展示层计算：岁前/将前按当前视图支，博士始终按生年干与性别。
+  const shierShenAnchor = $derived(
+    timeView === "liunian"
+      ? (((liunianYear - 4) % 12) + 12) % 12
+      : timeView === "daxian" && currentDx
+      ? currentDx.palaceBranch
+      : chart.lunarInfo.yearBranch,
+  );
+
   function handlePalaceClick(branch: number) {
     const isDeselecting = selectedBranch === branch;
     selectedBranch = isDeselecting ? null : branch;
@@ -110,6 +120,11 @@
         <div style:grid-row={row} style:grid-column={col}>
           <PalaceCell
             palace={palace}
+            shierShen={{
+              boshi: boshiShenName(chart.lunarInfo.yearStem, chart.birthInfo.gender, branch),
+              jiangQian: jiangQianShenName(shierShenAnchor, branch),
+              suiQian: suiQianShenName(shierShenAnchor, branch),
+            }}
             onclick={() => handlePalaceClick(branch)}
             onStarClick={(star) => onStarSelect?.(star, palace)}
             isSelected={selectedBranch === branch}

@@ -150,10 +150,6 @@
       </div>
     </div>
 
-    <div class="sticky-note">
-      🎁<br /><b>限时回馈</b><br />全部功能 + AI 提问 <strong>全免费</strong>
-    </div>
-
     <div class="scroll-hint">
       <span>探索更多</span>
       <div class="hint-line"></div>
@@ -567,38 +563,6 @@
   @keyframes chip-in {
     from { opacity: 0; transform: scale(0.9); }
     to { opacity: 1; transform: scale(1); }
-  }
-  .sticky-note {
-    position: absolute;
-    right: clamp(2%, 6vw, 8%);
-    top: 54%;
-    max-width: 240px;
-    pointer-events: none;
-    background: linear-gradient(135deg, #fff5e3 0%, #ffe1c0 100%);
-    border: 2px dashed rgba(232, 132, 62, 0.45);
-    border-radius: 16px;
-    padding: 14px 18px;
-    box-shadow: 0 8px 24px rgba(196, 90, 45, 0.18);
-    font-size: 13px;
-    line-height: 1.7;
-    color: #8b3a1a;
-    transform: rotate(-4deg);
-    animation: note-in 0.7s 1.4s cubic-bezier(0.25, 0.1, 0.25, 1) both;
-  }
-  .sticky-note b {
-    color: #c45a2d;
-  }
-  .sticky-note strong {
-    color: #c45a2d;
-  }
-  @keyframes note-in {
-    from { opacity: 0; transform: translateX(30px) rotate(0deg); }
-    to { opacity: 1; transform: translateX(0) rotate(-4deg); }
-  }
-  @media (max-width: 1024px) {
-    .sticky-note {
-      display: none;
-    }
   }
   .scroll-hint {
     position: absolute;

@@ -3,6 +3,7 @@
   import BirthForm from "@/lib/components/BirthForm.svelte";
   import ChartBoard from "@/lib/components/ChartBoard.svelte";
   import { generateChart } from "@/lib/engine/algorithm";
+  import { formToBirthInfo } from "@/lib/engine/share";
   import type { BirthFormState } from "@/lib/engine/form-state";
   import type { ZiweiChart } from "@/lib/engine/types";
   import { activeProviderId } from "@/lib/services/providers";
@@ -68,37 +69,10 @@
     labelA = displayName(a);
     labelB = displayName(b);
 
-    const hourOf = (f: BirthFormState): number => {
-      if (f.unknownTime) return 0;
-      const clockMins = (parseInt(f.clockHour) || 0) * 60 + (parseInt(f.clockMinute) || 0);
-      const offset = (f.longitude - 120) * 4;
-      const solar = (((clockMins + offset) % 1440) + 1440) % 1440;
-      if (solar >= 1380 || solar < 60) return 0;
-      return Math.floor((solar - 60) / 120) + 1;
-    };
-
-    chartA = generateChart({
-      year: parseInt(a.year),
-      month: parseInt(a.month),
-      day: parseInt(a.day),
-      hour: hourOf(a),
-      gender: a.gender,
-      name: a.name || undefined,
-      province: a.province || undefined,
-      city: a.city || undefined,
-      longitude: a.province ? a.longitude : undefined,
-    });
-    chartB = generateChart({
-      year: parseInt(b.year),
-      month: parseInt(b.month),
-      day: parseInt(b.day),
-      hour: hourOf(b),
-      gender: b.gender,
-      name: b.name || undefined,
-      province: b.province || undefined,
-      city: b.city || undefined,
-      longitude: b.province ? b.longitude : undefined,
-    });
+    // 每次按当前表单起盘，并统一走 share.ts 转换（含均时差、晚子时换日），
+    // 与排盘页同一口径；避免编辑出生信息后复用旧盘或两页结果相差一天。
+    chartA = generateChart(formToBirthInfo(a));
+    chartB = generateChart(formToBirthInfo(b));
 
     // 未配置提供商 → 引导（不发请求，§9-15 同语义）
     try {

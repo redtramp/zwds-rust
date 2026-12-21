@@ -23,7 +23,7 @@ import {
   jq, gangzhi, getJieqiStartDate, JIAZI,
 } from '../../src/lib/engine/qimen/calendar';
 import {
-  TIAN_GAN, DI_ZHI, EIGHT_GUA,
+  TIAN_GAN, DI_ZHI, EIGHT_GUA, findShierLuck,
 } from '../../src/lib/engine/qimen/tables';
 import {
   qimenJuNameChaibu, qimenJuNameZhirun, qimenJuNameKe,
@@ -230,6 +230,19 @@ const GUXU_SET = new Set(['戌亥', '申酉', '午未', '辰巳', '寅卯', '子
 
 console.log('\nD. 盘面铁律（地/天/星/门/神/值符值使/马星/长生运）');
 {
+  // 长生十二神基础表：十天干各 12 地支、值均在合法阶段内（上游 stages 列表拼接 12 项）
+  const stages = ['長生', '沐浴', '冠帶', '臨冠', '帝旺', '衰', '病', '死', '墓', '絕', '胎', '養'];
+  let tableBad = 0;
+  for (const g of TIAN_GAN) {
+    const tb = findShierLuck(g);
+    if (!tb || Object.keys(tb).length !== 12) { fail(`findShierLuck(${g}) 非 12 地支`); tableBad++; continue; }
+    for (const [branch, stage] of Object.entries(tb)) {
+      if (!stages.includes(stage)) { fail(`findShierLuck(${g})[${branch}] 非法: "${stage}"`); tableBad++; }
+    }
+  }
+  if (tableBad === 0) ok(`findShierLuck: 十天干 × 12 地支 × 12 阶段表完整（无 undefined/NaN）`);
+}
+{
   let bad = 0, n = 0;
   const report = (msg: string, y: number, m: number, d: number, h: number) => {
     if (bad < 5) fail(`${msg} @${y}-${m}-${d} ${h}:00`);
@@ -280,10 +293,20 @@ console.log('\nD. 盘面铁律（地/天/星/门/神/值符值使/马星/长生�
             if (!STAR8.includes(pan['天乙'] as string)) report(`天乙异常 "${pan['天乙']}"`, y, m, d, h);
             for (const [k, v] of Object.entries(pan['馬星'] as Record<string, string>))
               if (!DI_ZHI.includes(v)) report(`马星 ${k}="${v}" 非地支`, y, m, d, h);
-            // 长生运
+            // 长生运（值域校验：上游 stages 12 项拼接，若误写逐项相会产出 undefined/NaN）
             const cs = pan['長生運'] as { 天盤: Record<string, Record<string, string>>; 地盤: Record<string, Record<string, string>> };
             if (Object.keys(cs.地盤).length !== 9 || Object.values(cs.地盤).some((inner) => Object.keys(inner).length !== 1))
               report('长生运地盤结构异常', y, m, d, h);
+            const csStages = new Set(['長生', '沐浴', '冠帶', '臨冠', '帝旺', '衰', '病', '死', '墓', '絕', '胎', '養']);
+            for (const layer of [cs.天盤, cs.地盤]) {
+              for (const [gua, inner] of Object.entries(layer)) {
+                for (const [gan, stage] of Object.entries(inner)) {
+                  if (typeof stage !== 'string' || !csStages.has(stage)) {
+                    report(`长生运 ${gua}/${gan} 值非法: "${stage}"`, y, m, d, h);
+                  }
+                }
+              }
+            }
           }
   if (bad === 0) ok(`盘面铁律: ${n} 盘 (1960-2040 采样 × 拆补/置闰) 全部通过`);
   else fail(`盘面铁律: ${bad} 处异常 (前 5 条见上)`);

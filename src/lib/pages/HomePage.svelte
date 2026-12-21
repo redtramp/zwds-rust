@@ -1433,6 +1433,10 @@
   .foot-center .links a {
     color: var(--t-faint);
     text-decoration: underline;
+    /* 触控目标：页脚链接加大可点区域（视觉位置不变） */
+    padding: 6px 4px;
+    margin: -6px -4px;
+    display: inline-block;
   }
   @media (max-width: 640px) {
     .foot-cells {

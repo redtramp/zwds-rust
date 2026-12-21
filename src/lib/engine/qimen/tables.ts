@@ -127,13 +127,18 @@ export const GUXU: Record<string, { 孤: string; 虛: string }> = {
   '甲辰': { 孤: '寅卯', 虛: '申酉' }, '甲寅': { 孤: '子丑', 虛: '午未' },
 };
 
-/** find_shier_luck（L159-167）：天干 → 地支十二长生宫（忠实保留原文「臨冠」笔误） */
+/** find_shier_luck（L159-167）：天干 → 地支十二长生宫（忠实保留原文「臨冠」笔误）
+ *
+ * 注意：原文 `cs + list("衰病死墓絕胎養")` 是**列表拼接**（5+7=12 项）。
+ * TypeScript 移植时若写成逐项相加（cs[i] + tail[i]）会只剩 5 项、后 7 项 undefined，
+ * 盘面长生运栏因此出现「undefined」并触发数值运算 NaN。此处按上游拼接 12 项还原。 */
 export function findShierLuck(gan: string): Record<string, string> | undefined {
   const cs = '長生沐浴冠帶臨冠帝旺'.match(/../g)!; // 5 项
+  const tail = '衰病死墓絕胎養'.split('');           // 7 项
+  const stages = [...cs, ...tail];                    // 12 项（上游列表拼接）
   const starts = ['亥', '寅', '寅', '巳', '申'];
   const nlist = starts.map((b) => newList(DI_ZHI, b));
-  const tail = '衰病死墓絕胎養'.split('');
-  const cslist2 = nlist.map((y) => Object.fromEntries(y.map((b, i) => [b, cs[i] + tail[i]])));
+  const cslist2 = nlist.map((y) => Object.fromEntries(y.map((b, i) => [b, stages[i]])));
   const cheungsunlist = ['死', '病', '衰', ...'帝旺臨冠冠帶沐浴長生'.match(/../g)!, '養', '胎', '絕', '墓'];
   const cslist = nlist.map((y) => Object.fromEntries(y.map((b, i) => [b, cheungsunlist[i]])));
   const evens = TIAN_GAN.filter((_, i) => i % 2 === 0);

@@ -153,6 +153,10 @@
     text-decoration: none;
     white-space: nowrap;
     flex-shrink: 0;
+    /* 触控目标：加高可点区域（负 margin 抵消视觉偏移） */
+    padding: 8px 4px;
+    margin: -8px -4px;
+    display: inline-block;
   }
   .nav {
     display: flex;

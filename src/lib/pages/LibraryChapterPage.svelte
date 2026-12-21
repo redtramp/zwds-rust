@@ -126,6 +126,10 @@
     color: var(--t-gold);
     letter-spacing: 0.2em;
     text-decoration: none;
+    /* 触控目标：视觉留白不变，可点区域加高到 ≥24px */
+    padding: 6px 2px;
+    margin: -6px -2px;
+    display: inline-block;
   }
   .mid {
     font-size: 12px;

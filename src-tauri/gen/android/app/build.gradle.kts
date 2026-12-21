@@ -14,6 +14,13 @@ val tauriProperties = Properties().apply {
     }
 }
 
+// 签名凭据只存在本地 key.properties（已 gitignore）；缺失时仍可构建未签名包
+val keystorePropertiesFile = rootProject.file("key.properties")
+val hasKeystore = keystorePropertiesFile.exists()
+val keystoreProperties = Properties().apply {
+    if (hasKeystore) keystorePropertiesFile.inputStream().use { load(it) }
+}
+
 android {
     compileSdk = 37
     namespace = "com.ziwei.doushu"
@@ -24,6 +31,16 @@ android {
         targetSdk = 37
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
         versionName = tauriProperties.getProperty("tauri.android.versionName", "1.0")
+    }
+    signingConfigs {
+        if (hasKeystore) {
+            create("release") {
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+            }
+        }
     }
     buildTypes {
         getByName("debug") {
@@ -39,6 +56,7 @@ android {
             }
         }
         getByName("release") {
+            if (hasKeystore) signingConfig = signingConfigs.getByName("release")
             optimization {
                enable = true
             }

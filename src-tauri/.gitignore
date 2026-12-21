@@ -1,3 +1,5 @@
 /target/
 # Tauri 构建时生成
 /gen/schemas/
+# Android 构建期由 CLI 从 bundle.resources 复制，不入库（避免 50MB 重复）
+/gen/android/app/src/main/assets/resources/

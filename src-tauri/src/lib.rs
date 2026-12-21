@@ -10,11 +10,21 @@ mod store;
 
 use commands::AppState;
 use tauri::Manager;
+// 该 crate 仅 Android 分支实际调用；桌面端保留引用以消除 cargo 的 unused_dependencies 警告。
+use tauri_plugin_fs as _;
 
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default()
         .plugin(tauri_plugin_store::Builder::new().build())
-        .plugin(tauri_plugin_sql::Builder::new().build())
+        .plugin(tauri_plugin_sql::Builder::new().build());
+
+    // Android 上古籍库随包以 APK assets 提供，需 fs 插件在 Rust 侧读取 asset:// 资源。
+    // 桌面端不注册该插件，保持原有权限面不变（前端无网络、无额外文件权限）。
+    #[cfg(mobile)]
+    let builder = builder.plugin(tauri_plugin_fs::init());
+
+    builder
         .setup(|app| {
             // 启动时确保古籍原典库（classics.db）就位：主拷贝程序同目录，只读布局按需回落（设计 M1/R17）
             if let Err(e) = classics::init(app.handle()) {

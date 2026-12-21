@@ -1,0 +1,4 @@
+{
+  "$schema": "../gen/schemas/android-schema.json",
+  "identifier": "com.ziwei.doushu"
+}

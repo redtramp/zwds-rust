@@ -198,8 +198,10 @@
     letter-spacing: 0.02em;
     transition: border-color 0.15s;
   }
+  @media (hover: hover) and (pointer: fine) {
   .hit:hover {
     border-color: rgba(212, 168, 67, 0.4);
+  }
   }
   .hit-meta {
     display: flex;

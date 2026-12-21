@@ -434,7 +434,7 @@
     font-weight: 500;
     border: 1px solid var(--t-border);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.12s ease;
   }
   .gender-btn:active {
     transform: scale(0.97);
@@ -476,10 +476,15 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: all 0.2s;
+    transition: opacity 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
   }
+  .submit:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) and (pointer: fine) {
   .submit:hover:not(:disabled) {
     transform: scale(1.01);
+  }
   }
   .submit:disabled {
     cursor: not-allowed;
@@ -497,4 +502,11 @@
   @keyframes spin {
     to { transform: rotate(360deg); }
   }
+
+/* 触屏输入字号 ≥16px：避免聚焦时系统自动放大页面 */
+@media (pointer: coarse) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
 </style>

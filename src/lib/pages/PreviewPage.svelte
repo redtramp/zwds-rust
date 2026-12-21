@@ -350,8 +350,10 @@
     letter-spacing: 0.25em;
     transition: border-color 0.2s, color 0.2s;
   }
+  @media (hover: hover) and (pointer: fine) {
   .skip:hover {
     border-color: rgba(232, 220, 196, 0.4);
     color: rgba(232, 220, 196, 0.9);
+  }
   }
 </style>

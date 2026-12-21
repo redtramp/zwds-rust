@@ -170,8 +170,10 @@
     from { opacity: 0; transform: scale(0.92); }
     to { opacity: 1; transform: scale(1); }
   }
+  @media (hover: hover) and (pointer: fine) {
   .cell:hover {
     filter: brightness(1.15);
+  }
   }
   .cell.current {
     background: rgba(147, 51, 234, 0.08);
@@ -266,8 +268,10 @@
     cursor: pointer;
     transition: filter 0.15s;
   }
+  @media (hover: hover) and (pointer: fine) {
   .star-name:hover {
     filter: brightness(1.25);
+  }
   }
   .star-name.bright {
     color: #fcd34d;
@@ -297,8 +301,10 @@
     opacity: 0.8;
     cursor: pointer;
   }
+  @media (hover: hover) and (pointer: fine) {
   .badge.overlay:hover {
     opacity: 1;
+  }
   }
   .ov-label {
     margin-right: 1px;

@@ -349,10 +349,12 @@
     color: var(--t-text2);
     font-size: 12px;
   }
+  @media (hover: hover) and (pointer: fine) {
   .back:hover,
   .fold:hover {
     border-color: rgba(212, 168, 67, 0.3);
     color: var(--t-gold);
+  }
   }
   .charts {
     display: grid;
@@ -520,4 +522,11 @@
     border: 1px solid rgba(239, 68, 68, 0.3);
     color: #f87171;
   }
+
+/* 触屏输入字号 ≥16px：避免聚焦时系统自动放大页面 */
+@media (pointer: coarse) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
 </style>

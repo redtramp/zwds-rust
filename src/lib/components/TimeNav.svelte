@@ -126,7 +126,10 @@
     color: var(--t-faint);
     border: 1px solid transparent;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .tab:active {
+    transform: scale(0.98);
   }
   .tab.active {
     background: rgba(212, 168, 67, 0.12);
@@ -143,7 +146,7 @@
     padding: 4px 0;
     gap: 4px;
     border: 1px solid transparent;
-    transition: all 0.2s;
+    transition: background 0.2s ease, border-color 0.2s ease;
   }
   .liunian.active {
     background: rgba(212, 168, 67, 0.12);
@@ -180,8 +183,10 @@
     color: var(--t-faint);
     cursor: pointer;
   }
+  @media (hover: hover) and (pointer: fine) {
   .ybtn:hover {
     color: var(--t-gold);
+  }
   }
   .yval {
     font-size: 10px;

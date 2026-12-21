@@ -88,12 +88,14 @@
     border-radius: 14px;
     padding: 20px;
     text-decoration: none;
-    transition: all 0.2s;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
+  @media (hover: hover) and (pointer: fine) {
   .card:hover {
     border-color: rgba(212, 168, 67, 0.45);
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(212, 168, 67, 0.1);
+  }
   }
   .name {
     font-size: 22px;

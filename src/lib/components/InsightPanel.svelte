@@ -321,7 +321,10 @@
     border: 1px solid var(--t-border);
     color: var(--t-faint);
     cursor: pointer;
-    transition: all 0.15s;
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .topic:active:not(:disabled) {
+    transform: scale(0.97);
   }
   .topic:disabled {
     opacity: 0.4;
@@ -460,7 +463,11 @@
     font-size: 11px;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: opacity 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  }
+  .send:active:not(:disabled),
+  .stop:active {
+    transform: scale(0.97);
   }
   .send {
     background: rgba(212, 168, 67, 0.15);
@@ -476,4 +483,11 @@
     border: 1px solid rgba(239, 68, 68, 0.3);
     color: #f87171;
   }
+
+/* 触屏输入字号 ≥16px：避免聚焦时系统自动放大页面 */
+@media (pointer: coarse) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
 </style>

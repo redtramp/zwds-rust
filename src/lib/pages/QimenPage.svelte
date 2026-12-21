@@ -409,8 +409,10 @@
     cursor: pointer;
     transition: border-color 0.15s ease, background 0.15s ease;
   }
+  @media (hover: hover) and (pointer: fine) {
   .kind-card:hover {
     border-color: var(--tx-3);
+  }
   }
   .kind-card.on {
     background: var(--ac-bg);
@@ -420,8 +422,10 @@
     opacity: 0.4;
     cursor: not-allowed;
   }
+  @media (hover: hover) and (pointer: fine) {
   .kind-card.off:hover {
     border-color: var(--bdr-med);
+  }
   }
   .kind-card input {
     position: absolute;
@@ -461,8 +465,10 @@
     cursor: pointer;
     transition: opacity 0.15s ease;
   }
+  @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover:not(:disabled) {
     opacity: 0.88;
+  }
   }
   .btn-primary:disabled {
     opacity: 0.45;
@@ -557,9 +563,11 @@
     cursor: pointer;
     transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
   }
+  @media (hover: hover) and (pointer: fine) {
   .persona:hover {
     border-color: var(--ac-bdr);
     color: var(--tx-1);
+  }
   }
   .persona.on {
     background: var(--ac-bg);
@@ -620,4 +628,11 @@
     padding: 9px 12px;
     font-size: 13px;
   }
+
+/* 触屏输入字号 ≥16px：避免聚焦时系统自动放大页面 */
+@media (pointer: coarse) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
 </style>

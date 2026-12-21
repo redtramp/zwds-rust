@@ -365,7 +365,8 @@
     border: 1px solid var(--t-border);
     border-radius: 14px;
     padding: 16px 18px;
-    transition: border-color 0.2s;
+    min-width: 0;
+    transition: border-color 0.2s ease;
   }
   .card.active {
     border-color: rgba(212, 168, 67, 0.45);
@@ -374,13 +375,20 @@
   .row1 {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 8px;
+    min-width: 0;
+  }
+  .row1 .spacer {
+    flex: 1 1 auto;
   }
   .name {
     font-size: 14px;
     font-weight: 600;
     color: var(--t-text);
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .badge {
     font-size: 9px;
@@ -404,28 +412,38 @@
     background: transparent;
     color: var(--t-text2);
     cursor: pointer;
-    transition: all 0.15s;
+    white-space: nowrap;
+    transition: color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
   }
-  .op:hover {
-    color: var(--t-gold);
-    border-color: rgba(212, 168, 67, 0.35);
+  .op:active {
+    transform: scale(0.97);
   }
-  .op.danger:hover {
-    color: var(--ji);
-    border-color: rgba(239, 68, 68, 0.4);
+  @media (hover: hover) and (pointer: fine) {
+    .op:hover {
+      color: var(--t-gold);
+      border-color: rgba(212, 168, 67, 0.35);
+    }
+    .op.danger:hover {
+      color: var(--ji);
+      border-color: rgba(239, 68, 68, 0.4);
+    }
   }
   .row2 {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 14px;
     margin-bottom: 10px;
+    min-width: 0;
   }
   .meta {
     font-size: 11px;
     color: var(--t-text2);
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .row3 {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
   }
@@ -437,6 +455,10 @@
     background: rgba(212, 168, 67, 0.1);
     color: var(--t-gold);
     cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.12s ease;
+  }
+  .test:active:not(:disabled) {
+    transform: scale(0.97);
   }
   .test:disabled {
     opacity: 0.5;
@@ -459,12 +481,17 @@
     color: var(--t-gold);
     font-size: 13px;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.12s ease;
     margin-bottom: 32px;
   }
-  .add:hover {
-    border-color: rgba(212, 168, 67, 0.4);
-    background: rgba(212, 168, 67, 0.05);
+  .add:active {
+    transform: scale(0.99);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .add:hover {
+      border-color: rgba(212, 168, 67, 0.4);
+      background: rgba(212, 168, 67, 0.05);
+    }
   }
   .form-card {
     background: var(--t-card);
@@ -486,13 +513,14 @@
   }
   .form-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 14px;
   }
   .form-grid label {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-width: 0;
   }
   .form-grid label:nth-child(3) {
     grid-column: 1 / -1;
@@ -513,17 +541,40 @@
     padding: 9px 12px;
     font-size: 13px;
     outline: none;
-    transition: border-color 0.2s;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
   }
   .form-grid input:focus {
     border-color: rgba(212, 168, 67, 0.5);
   }
+  /* 触屏：输入字号 ≥16px，避免移动端聚焦自动放大页面 */
+  @media (pointer: coarse) {
+    .form-grid input {
+      font-size: 16px;
+    }
+  }
   .key-row {
     display: flex;
     gap: 8px;
+    min-width: 0;
   }
   .key-row input {
     flex: 1;
+    min-width: 0;
+  }
+  /* 窄屏：两列排布降为单列，避免长 Base URL / Key 撑破视口 */
+  @media (max-width: 640px) {
+    .form-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .form-grid label.half {
+      grid-column: 1 / -1;
+    }
+    .form-card {
+      padding: 16px;
+    }
   }
   .form-error {
     color: var(--ji);
@@ -544,6 +595,10 @@
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.12s ease;
+  }
+  .primary:active:not(:disabled) {
+    transform: scale(0.97);
   }
   .primary:disabled {
     opacity: 0.5;
@@ -581,6 +636,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-width: 0;
   }
   .ap-grid span {
     font-size: 11px;
@@ -595,6 +651,14 @@
     padding: 9px 12px;
     font-size: 13px;
     outline: none;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  @media (pointer: coarse) {
+    .ap-grid select {
+      font-size: 16px;
+    }
   }
   .zoom-row {
     display: flex;
@@ -633,11 +697,17 @@
     border-radius: 12px;
     padding: 14px 16px;
     cursor: pointer;
-    transition: all 0.15s;
+    min-width: 0;
+    transition: border-color 0.15s ease, transform 0.15s ease;
   }
-  .preset:hover {
-    border-color: rgba(212, 168, 67, 0.4);
-    transform: translateY(-2px);
+  .preset:active {
+    transform: scale(0.98);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .preset:hover {
+      border-color: rgba(212, 168, 67, 0.4);
+      transform: translateY(-2px);
+    }
   }
   .preset.added {
     opacity: 0.55;

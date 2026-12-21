@@ -184,10 +184,15 @@
     cursor: pointer;
     color: var(--t-faint);
     letter-spacing: 0.1em;
-    transition: all 0.2s;
+    transition: color 0.2s ease, background 0.2s ease;
   }
+  .cat-pill:active {
+    background: rgba(212, 168, 67, 0.06);
+  }
+  @media (hover: hover) and (pointer: fine) {
   .cat-pill:hover {
     color: var(--t-text);
+  }
   }
   .cat-pill.active {
     color: var(--t-gold);
@@ -218,12 +223,17 @@
     border-radius: 14px;
     padding: 24px;
     text-decoration: none;
-    transition: all 0.2s;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
     box-shadow: 0 2px 8px rgba(212, 168, 67, 0.06);
   }
+  .book:active {
+    transform: scale(0.99);
+  }
+  @media (hover: hover) and (pointer: fine) {
   .book:hover {
     box-shadow: 0 6px 20px rgba(212, 168, 67, 0.12);
     transform: translateY(-2px);
+  }
   }
   .meta {
     font-size: 11px;

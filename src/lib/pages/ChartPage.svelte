@@ -144,9 +144,11 @@
     color: var(--t-faint);
     cursor: pointer;
   }
+  @media (hover: hover) and (pointer: fine) {
   .h-clear:hover {
     color: var(--ji);
     border-color: rgba(239, 68, 68, 0.35);
+  }
   }
   .h-chips {
     display: flex;
@@ -161,8 +163,10 @@
     overflow: hidden;
     transition: border-color 0.15s;
   }
+  @media (hover: hover) and (pointer: fine) {
   .chip-wrap:hover {
     border-color: rgba(212, 168, 67, 0.45);
+  }
   }
   .h-chip {
     border: none;
@@ -173,8 +177,10 @@
     cursor: pointer;
     white-space: nowrap;
   }
+  @media (hover: hover) and (pointer: fine) {
   .h-chip:hover {
     color: var(--t-gold);
+  }
   }
   .h-del {
     border: none;
@@ -185,8 +191,10 @@
     padding: 6px 10px 6px 4px;
     cursor: pointer;
   }
+  @media (hover: hover) and (pointer: fine) {
   .h-del:hover {
     color: var(--ji);
+  }
   }
   .chart-page {
     max-width: 1280px;
@@ -209,9 +217,11 @@
     font-size: 12px;
     transition: border-color 0.2s, color 0.2s;
   }
+  @media (hover: hover) and (pointer: fine) {
   .reset:hover {
     border-color: rgba(212, 168, 67, 0.3);
     color: var(--t-gold);
+  }
   }
   .layout {
     display: grid;

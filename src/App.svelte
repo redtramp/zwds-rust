@@ -122,6 +122,7 @@
     /* --app-h：字体缩放（html zoom>1）时由 JS 校正为 innerHeight/zoom，
        否则 100vh 在根 zoom 下会物理放大、撑出右侧滚动条；zoom=1 时回退 100vh */
     min-height: var(--app-h, 100vh);
+    min-height: var(--app-h, 100dvh);
     display: flex;
     flex-direction: column;
   }
@@ -136,8 +137,10 @@
     z-index: 100;
     display: flex;
     align-items: center;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 8px 16px;
     padding: 10px 20px;
+    padding-top: max(10px, env(safe-area-inset-top, 0px));
     background: color-mix(in srgb, var(--bg-page) 88%, transparent);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--t-border);
@@ -148,11 +151,20 @@
     letter-spacing: 0.25em;
     color: var(--t-gold);
     text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .nav {
     display: flex;
     gap: 4px;
     flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  .nav::-webkit-scrollbar {
+    display: none;
   }
   .nav-item {
     font-size: 12px;
@@ -160,10 +172,17 @@
     border-radius: 8px;
     text-decoration: none;
     color: var(--t-faint);
-    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.2s ease, background 0.2s ease;
   }
-  .nav-item:hover {
-    color: var(--t-text);
+  .nav-item:active {
+    background: rgba(212, 168, 67, 0.08);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-item:hover {
+      color: var(--t-text);
+    }
   }
   .nav-item.active {
     color: var(--t-gold);
@@ -178,11 +197,44 @@
     height: 32px;
     cursor: pointer;
     font-size: 14px;
-    transition: all 0.2s;
+    flex-shrink: 0;
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
   }
-  .theme-btn:hover {
-    color: var(--t-gold);
-    border-color: rgba(212, 168, 67, 0.3);
+  .theme-btn:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .theme-btn:hover {
+      color: var(--t-gold);
+      border-color: rgba(212, 168, 67, 0.3);
+    }
+  }
+  /* 窄屏：品牌与导航分两行，导航横向滚动，避免中文逐字竖排 */
+  @media (max-width: 640px) {
+    .topbar {
+      padding: 10px 12px;
+      padding-top: max(10px, env(safe-area-inset-top, 0px));
+      gap: 6px 10px;
+    }
+    .brand {
+      font-size: 13px;
+      letter-spacing: 0.15em;
+    }
+    .theme-btn {
+      margin-left: auto;
+      width: 36px;
+      height: 36px;
+    }
+    .nav {
+      order: 3;
+      flex: 1 0 100%;
+      gap: 2px;
+      padding-bottom: 2px;
+    }
+    .nav-item {
+      font-size: 13px;
+      padding: 8px 10px;
+    }
   }
   .content {
     flex: 1;

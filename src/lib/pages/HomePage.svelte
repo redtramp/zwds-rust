@@ -464,6 +464,7 @@
   .hero {
     position: relative;
     min-height: 92vh;
+    min-height: 92svh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -524,9 +525,11 @@
     color: #08080a;
     transition: transform 0.15s, filter 0.15s;
   }
+  @media (hover: hover) and (pointer: fine) {
   .cta:hover {
     transform: translateY(-2px);
     filter: brightness(1.06);
+  }
   }
   .cta:active {
     transform: scale(0.97);
@@ -603,6 +606,7 @@
     position: relative;
     overflow: hidden;
     min-height: 92vh;
+    min-height: 92svh;
     display: flex;
     align-items: center;
     padding: 72px 24px;
@@ -777,6 +781,7 @@
     align-items: center;
     padding: 88px 40px;
     min-height: 92vh;
+    min-height: 92svh;
   }
   .feature.alt {
     background: rgba(255, 255, 255, 0.02);
@@ -1018,6 +1023,7 @@
     padding: 80px 40px;
     background: rgba(255, 255, 255, 0.02);
     min-height: 82vh;
+    min-height: 82svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1040,8 +1046,10 @@
     box-shadow: 0 4px 32px rgba(0, 0, 0, 0.5);
     transition: transform 0.15s;
   }
+  @media (hover: hover) and (pointer: fine) {
   .tdr-card:hover {
     transform: translateY(-4px);
+  }
   }
   :global([data-theme="light"]) .tdr-card {
     background: rgba(255, 255, 255, 0.88);
@@ -1203,8 +1211,10 @@
     background: rgba(255, 255, 255, 0.04);
     transition: transform 0.15s;
   }
+  @media (hover: hover) and (pointer: fine) {
   .teaching:hover {
     transform: translateY(-3px);
+  }
   }
   :global([data-theme="light"]) .teaching {
     border-color: rgba(200, 160, 60, 0.2);
@@ -1342,8 +1352,10 @@
     text-decoration: none;
     transition: transform 0.15s;
   }
+  @media (hover: hover) and (pointer: fine) {
   .final-links a:hover {
     transform: scale(1.02);
+  }
   }
 
   /* Footer */

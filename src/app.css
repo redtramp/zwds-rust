@@ -120,6 +120,31 @@
 html {
   background: var(--bg-0);
   scroll-behavior: smooth;
+  /* 移动端原生感（Emil mobile-native）：去除点击高亮、禁止根滚动链穿透 */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+/* 触控基线：可点击控件响应与按压反馈，纯内容文本保持可选可复制 */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+/* 触屏上隐藏悬停态，避免点按后 hover 残留（仅在真正能悬停的精确指针设备启用） */
+@media (hover: none), (pointer: coarse) {
+  button:active,
+  a:active,
+  [role="button"]:active {
+    opacity: 0.88;
+  }
 }
 
 html,
@@ -141,6 +166,12 @@ body {
 
 #app {
   min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* 安全区：底部手势条不遮挡内容 */
+body {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* ─── 滚动条 ───────────────────────────────────────────── */
@@ -233,6 +264,14 @@ button,
 input,
 select {
   font-family: inherit;
+}
+
+/* 输入控件字号：保持 ≥13px 可读；粗指针触屏下列宽自适应，避免长 URL / Key 撑破容器 */
+input,
+select,
+textarea {
+  max-width: 100%;
+  min-width: 0;
 }
 
 /* 四化 Badge（全局类；PalaceCell 内另有作用域样式） */

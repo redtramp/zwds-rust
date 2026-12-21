@@ -232,8 +232,10 @@
   .chapter-nav.right {
     text-align: right;
   }
+  @media (hover: hover) and (pointer: fine) {
   .chapter-nav:hover {
     border-color: rgba(212, 168, 67, 0.4);
+  }
   }
   .cn-label {
     font-size: 10px;

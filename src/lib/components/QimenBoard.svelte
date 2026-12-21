@@ -164,16 +164,20 @@
     overflow: hidden;
     transition: border-color 0.15s ease;
   }
+  @media (hover: hover) and (pointer: fine) {
   /* 宫位 hover：仅描边反馈，不动布局 */
   .cell:hover {
     border-color: var(--ac-bdr);
+  }
   }
   .cell.center {
     background: var(--ac-bg);
     border-color: var(--ac-bdr);
   }
+  @media (hover: hover) and (pointer: fine) {
   .cell.center:hover {
     border-color: var(--ac);
+  }
   }
   /* 大字：衬线（天盘干 / 金函星），墨金强调天盘 */
   .big {

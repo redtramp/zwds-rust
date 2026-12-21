@@ -133,8 +133,10 @@
     text-decoration: none;
     transition: border-color 0.15s;
   }
+  @media (hover: hover) and (pointer: fine) {
   .chapter:hover {
     border-color: rgba(212, 168, 67, 0.4);
+  }
   }
   .idx {
     font-size: 11px;

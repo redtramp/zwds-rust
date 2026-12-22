@@ -9,6 +9,7 @@
 
 ### 变更
 
+- **应用图标改用 `LOGO.png`**：以 `rust/LOGO.png`（紫微斗数卡片标志）为源执行 `tauri icon`，重生成桌面/Android/iOS 全套图标并同步安卓工程 `res` 资源（含自适应图标前景/背景）；重编 aarch64 正式签名 APK 验证通过（包内图标与源一致）
 - **同步上游 `Renhuai123/ziwei-doushu`**（基线 `ff9a147` → `950e22c`，2026-10-27 至 12-21 共 133 commit）：按 UPSTREAM.md 对照表移植移植范围内全部变更
   - 引擎：新增 `chart-entry.ts`（真太阳时排盘入口）、`patterns-dinggui/dingfu/dingpin/dingza.ts`（《全书》卷一四张格表严格判定 41 条）；`algorithm.ts` 补闰月 policy / gender 运行时非法值拒绝；`share.ts` 统一走真太阳时换算（含均时差、晚子时换日）并新增 `formToTrueSolarTime`；`patterns.ts` 接严格格局 + 四化加分项按星曜 `siHua` 判定；`school-config.ts` 分享链接闰月参数坏值回落默认；`types.ts` 注释补齐
   - UI：BirthForm 预览/提交均时差与换日口径统一；ChartBoard/PalaceCell 展示博士·将前·岁前十二神与杂曜；合盘起盘统一走 `formToBirthInfo`；InsightPanel 消息区 `overscroll-behavior: contain`；首页移除过期的 5/1–5/8 限时回馈便利贴（上游同步删除公告）
